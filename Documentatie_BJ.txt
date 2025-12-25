@@ -1,0 +1,27 @@
+Vom importa pygame si random. Ne vom folosi functia schuffle din random pt. a amesteca cartile. 
+pygame.font.init() ne va permite sa afisam fonturi in interiorul programului
+
+
+Vom avea un vector de 52 de valori, fiecare va fi reprezentat de un sprite cu o anumita carte.
+Listele RANGUEI, SUITE si dictionarul VALORI_BJ m-au ajutat in logica de initializare a cartilor. Astfel, in loc sa reprezint fiecare care cu un numar de la 1 la 52 plus spatele carti cu 53 (asa cum m-am gandit initial), pentru o abordare mai simpla din pct. de vedere al algoritmului le-am spart pe valori proprii. A (Asul) are valoarea 11. ne vom acupa de functia sa dubla de 11 sau 1 mai tarziu.
+
+Clasa Carte ne va ajuta in adaugarea cartilor in pachet, desemnarea valorii fiecarei carti, cat si desenarea acestora. 
+
+Constructorul clasei Pachet are la baza o lista de obiecte tip Carte. Tot in clasa Pachet regasim metodele care ne vor ajuta la crearea pachetului si amestecarea sa cat si extragerea unei carti din pachet. self.carti.append(Carte(rang, suita)) adauga la finalul listei ultimul obiect creat. return self.carti.pop() scoate ultimul element din lista, implicit cartea "trasa".
+
+Clasa Mana ne va ajuta la calcularea valorii unei maini cat si larezolvarea problemei asului. astfel, daca suma cartilor este mai mare decat 21 si am un A in mana(A este luat ca 11 caci asa l-am definit in dictionarul VALORI_BJ) atunci scad 10 din valoarea mainii (deci A devine 1). Metoda castigator() are la baza logica Jocului, deciderea castigatorului prin abordarea tuturor variantelor posibile ce pot aparea intr-un joc de BJ. Restul metodelor ne vor ajuta la afisare. metoda screen.blit(imagine_text, (x, y)) pune pe ecran ceea ce vom aplea noi. ea arata asa: screen.blit(imagine, pozitie)
+
+
+Functia extragere() am scris-o pt optimizarea codului.
+
+Am creat apoi toate obiectele de care am nevoie, implicit un pachet si mana calculatorului cat si a jucatorului. Am extras cartile. Am hotarat unde vor aparea cartile mele si unde vor aparea ale dealer-ului, cat si unde vor aparea butoanele.
+
+In bucla while ruleaza jocul meu efectiv. Atunci cand voi dori sa il termin va trebui sa schimb valoarea variabilei run pt a iesi din bucla. In while nu se intampla nimic prea interesant, doar iau pozitia mouse-ului cand apas click stanga si daca aceasta este pe suprafata unui buton rulez codul din spatele acelui buton. In cazul HIT mai trag o carte, altfel intorc cartea dealear-ului si compar scorurile.
+Daca dealer-ul are mai putin de 17 va trage si el o carte, altfel sta.
+Daca apas Reset o iau de la capat creand alt pachet (pt a repune cartile extrase la loc si reamestecare) si tragand alte maini.
+
+
+
+https://chatgpt.com/share/69402a35-8d10-8012-85d7-91bcada03867
+https://www.youtube.com/watch?v=y9VG3Pztok8&t=1s
+https://itch.io/game-assets/tag-card-game/tag-sprites
